@@ -77,6 +77,24 @@ python -m scripts.evaluate `
 
 On a tiny subset, expect mostly poor, unstable transcripts: CTC needs data and several epochs. Start by confirming that targets look right and mouth crops actually contain lips. Expand the number of training speakers gradually. Report CER/WER for both seen training speakers and genuinely unseen speakers; the latter is the meaningful generalization score.
 
+## Baseline result
+
+The initial CPU run used 3,968 usable GRID utterances: speakers `s1`–`s3` for training and the previously unseen speaker `s4` for evaluation. After 12 epochs, the model was evaluated on 993 held-out utterances:
+
+| Metric | Held-out speaker result |
+| --- | ---: |
+| Character error rate (CER) | 56.45% |
+| Word error rate (WER) | 95.08% |
+
+Example:
+
+```text
+Reference:  bin blue at f two again
+Prediction: pay bree it q sive again
+```
+
+This is an early baseline, not a production-ready lip reader. The model learned aspects of GRID's constrained sentence pattern, but it still confuses letters, digits, and words. More training speakers, longer training, and a stronger visual front-end are needed to improve speaker-independent WER.
+
 ## Project layout
 
 ```text
